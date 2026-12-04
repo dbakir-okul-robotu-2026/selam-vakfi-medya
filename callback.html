@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Selam Vakfı — OAuth Yetkilendirme Tamamlandı</title>
+  <style>
+    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; max-width: 720px; margin: 48px auto; padding: 0 20px; line-height: 1.7; color: #1f2937; }
+    h1 { color: #0f3d3e; }
+    .box { background: #f0fdfa; border: 1px solid #0f766e; border-radius: 8px; padding: 16px; word-break: break-all; font-family: monospace; }
+  </style>
+</head>
+<body>
+  <h1>Selam Vakfı OAuth Yetkilendirme Dönüşü</h1>
+  <p id="msg">Yetkilendirme bilgisi kontrol ediliyor...</p>
+  <div class="box" id="out"></div>
+  <script>
+    const p = new URLSearchParams(window.location.search);
+    const code = p.get("code");
+    const err = p.get("error");
+    if (code) {
+      document.getElementById("msg").textContent = "Yetkilendirme kodu başarıyla alındı:";
+      document.getElementById("out").textContent = code;
+    } else if (err) {
+      document.getElementById("msg").textContent = "Yetkilendirme hatası: " + err;
+    } else {
+      document.getElementById("msg").textContent = "Bu sayfa Selam Vakfı resmi OAuth 2.0 geri dönüş (callback) adresidir.";
+    }
+  </script>
+</body>
+</html>
